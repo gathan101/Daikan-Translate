@@ -6,12 +6,12 @@ import MangaPanel from '../components/MangaPanel.vue'
 
 const privacy = [
   'Deteksi balon jalan di laptop, bukan di server orang.',
-  'Ke Gemini cuma dikirim crop balon, bukan halaman penuh.',
+  'Cuma crop balon yang dikirim keluar, bukan halaman penuh.',
   'API key disimpan di perangkat, bukan di akun kami.',
 ]
 
 const features = [
-  { icon: 'fa-solid fa-key', tag: 'Gemini BYOK', title: 'Kualitas AI, kunci sendiri.', body: 'Mau hasilnya lebih natural? Pilih gaya terjemahan atau tulis prompt sendiri.', note: 'Key cuma disimpan di perangkat.' },
+  { icon: 'fa-solid fa-key', tag: 'Bawa key sendiri', title: 'Kualitas AI, kunci sendiri.', body: 'Mau hasilnya lebih natural? Pilih gaya terjemahan atau tulis prompt sendiri.', note: 'Key cuma disimpan di perangkat.' },
   { icon: 'fa-regular fa-comment', tag: 'Typesetting', title: 'Pas di setiap balon.', body: 'Oval, kotak, atau teks vertikal. Font menyesuaikan ruang yang ada.', note: 'Bisa digeser dan di-resize manual.' },
   { icon: 'fa-solid fa-layer-group', tag: 'Multi-page', title: 'Satu chapter, sekali jalan.', body: 'Semua halaman diantre, kamu bisa ninggalin sambil ngerjain hal lain.', note: 'Batch satu chapter ada di Pro.' },
   { icon: 'fa-solid fa-file-export', tag: 'Export', title: 'Baca di mana saja.', body: 'Export PNG, JPEG, atau WebP, lalu unggah ke tempat biasamu.', note: 'JPEG & WebP ada di Pro.' },
@@ -37,7 +37,7 @@ const features = [
         <span class="text-muted">Deteksi lokal</span><span class="text-accent">1 balon</span>
       </figcaption>
       <MangaPanel boxes class="overflow-hidden rounded-md" />
-      <p class="mt-2 text-xs text-muted">Kotak merah = area yang dikirim ke Gemini. Sisanya tetap di laptop.</p>
+      <p class="mt-2 text-xs text-muted">Kotak merah = area yang dikirim keluar. Sisanya tetap di laptop.</p>
     </figure>
   </section>
 

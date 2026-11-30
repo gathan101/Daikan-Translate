@@ -12,6 +12,6 @@ export const requirements = [
   { label: 'OS', value: 'Windows 10/11 64-bit' },
   { label: 'RAM', value: 'Minimal 8 GB' },
   { label: 'Penyimpanan', value: '300 MB kosong' },
-  { label: 'Koneksi', value: 'Internet untuk Gemini' },
-  { label: 'API key', value: 'Gemini, gratis dari Google AI Studio' },
+  { label: 'Koneksi', value: 'Internet (untuk AI)' },
+  { label: 'API key', value: 'Bawa sendiri, gratis dari Google AI Studio' },
 ]

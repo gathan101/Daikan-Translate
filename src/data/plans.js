@@ -6,7 +6,7 @@ export const plans = {
 
 export const freeBenefits = [
   'Deteksi balon lokal',
-  'Terjemahan Gemini (BYOK)',
+  'Terjemahan AI (bawa key sendiri)',
   'Maksimal 10 halaman per sesi',
   'Export PNG',
 ]
@@ -22,7 +22,7 @@ export const proBenefits = [
 export const comparison = [
   { label: 'Halaman per sesi', free: '10 halaman', pro: 'Tanpa batas' },
   { label: 'Deteksi balon lokal', free: true, pro: true },
-  { label: 'Terjemahan Gemini (BYOK)', free: true, pro: true },
+  { label: 'Terjemahan AI (bawa key sendiri)', free: true, pro: true },
   { label: 'Batch satu chapter', free: false, pro: true },
   { label: 'Format export', free: 'PNG', pro: 'PNG, JPEG, WebP' },
   { label: 'Prompt & gaya custom', free: false, pro: true },

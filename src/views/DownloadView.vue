@@ -1,7 +1,6 @@
 <script setup>
 import SectionHeading from '../components/SectionHeading.vue'
 import DownloadCard from '../components/DownloadCard.vue'
-import LicenseActivate from '../components/LicenseActivate.vue'
 import { requirements } from '../data/download.js'
 </script>
 
@@ -24,9 +23,6 @@ import { requirements } from '../data/download.js'
   </section>
 
   <section class="mx-auto max-w-4xl px-5 pt-6 pb-20">
-    <LicenseActivate />
-    <p class="mt-4 text-xs text-muted">
-      Belum punya lisensi? <RouterLink to="/harga" class="text-accent hover:underline">Lihat harga Pro</RouterLink>
-    </p>
+    <p class="text-sm text-muted">Lisensi dipakai langsung di aplikasi — halaman ini cuma buat download.</p>
   </section>
 </template>

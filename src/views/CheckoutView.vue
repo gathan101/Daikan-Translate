@@ -127,7 +127,7 @@ const inputClass = 'mt-2 w-full rounded-lg border bg-panel-2 px-4 py-3 text-sm o
         <span v-else class="text-muted">Mode demo: email belum dikonfigurasi, jadi simpan key di atas.</span>
       </p>
       <RouterLink to="/download" class="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 font-semibold hover:bg-brand-dark">
-        Download & aktifkan <i class="fa-solid fa-arrow-right text-xs"></i>
+        Download sekarang <i class="fa-solid fa-arrow-right text-xs"></i>
       </RouterLink>
     </div>
 

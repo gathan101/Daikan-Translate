@@ -8,7 +8,7 @@ import MangaPanel from '../components/MangaPanel.vue'
 
 const highlights = [
   { icon: 'fa-solid fa-shield-halved', tag: '01', title: 'Privat, bukan tontonan.', body: 'Deteksi balon jalan lokal di laptop. Yang keluar cuma crop balon kecil, bukan halaman utuh.' },
-  { icon: 'fa-solid fa-key', tag: '02', title: 'API milikmu, kendali penuh.', body: 'Key Gemini kamu sendiri, disimpan di perangkat. Jadi nggak ada kuota bareng atau tagihan kejutan.' },
+  { icon: 'fa-solid fa-key', tag: '02', title: 'API milikmu, kendali penuh.', body: 'Key AI kamu sendiri, disimpan di perangkat. Jadi nggak ada kuota bareng atau tagihan kejutan.' },
   { icon: 'fa-solid fa-wand-magic-sparkles', tag: '03', title: 'Rapi tanpa ngedit satu-satu.', body: 'Teks otomatis masuk ke balon dan ukurannya nyesuai ruang. Kalau kurang pas, tinggal geser.' },
 ]
 
@@ -26,7 +26,7 @@ const steps = [
       Beda bahasa.<br /><span class="text-brand">Tetap satu cerita.</span>
     </h1>
     <p class="mx-auto mt-5 max-w-xl text-muted">
-      DaikanTL nerjemahin manga Jepang ke Bahasa Indonesia. Semua jalan di laptop, dan yang dikirim ke Gemini cuma potongan balonnya.
+      DaikanTL nerjemahin manga Jepang ke Bahasa Indonesia. Semua jalan di laptop, dan yang dikirim keluar cuma potongan balonnya.
     </p>
     <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
       <RouterLink to="/download" class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 font-semibold transition hover:bg-brand-dark">
@@ -36,7 +36,7 @@ const steps = [
         Beli Pro <i class="fa-solid fa-arrow-right text-xs"></i>
       </RouterLink>
     </div>
-    <p class="mt-4 text-xs text-muted">Windows 10/11 · pakai API key Gemini sendiri · gambar nggak diunggah ke mana-mana</p>
+    <p class="mt-4 text-xs text-muted">Windows 10/11 · pakai API key sendiri · gambar nggak diunggah ke mana-mana</p>
     <div class="mt-14 text-left">
       <AppMockup />
     </div>

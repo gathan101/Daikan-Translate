@@ -1,6 +1,6 @@
 export const faqCategories = [
   { id: 'umum', label: 'Umum' },
-  { id: 'privasi', label: 'Privasi & Gemini API' },
+  { id: 'privasi', label: 'Privasi & API key' },
   { id: 'lisensi', label: 'Lisensi & pembayaran' },
   { id: 'teknis', label: 'Instalasi & penggunaan' },
 ]
@@ -9,7 +9,7 @@ export const faqs = [
   {
     cat: 'umum',
     q: 'DaikanTL ini buat apa, sih?',
-    a: 'Buat nerjemahin halaman manga Jepang ke Bahasa Indonesia. Balon dideteksi otomatis, teksnya dibaca dan diterjemahkan Gemini, lalu ditulis ulang ke dalam balon.',
+    a: 'Buat nerjemahin halaman manga Jepang ke Bahasa Indonesia. Balon dideteksi otomatis, teksnya dibaca dan diterjemahkan AI, lalu ditulis ulang ke dalam balon.',
   },
   {
     cat: 'umum',
@@ -19,12 +19,12 @@ export const faqs = [
   {
     cat: 'privasi',
     q: 'Gambarku dikirim ke server kalian?',
-    a: 'Nggak. Deteksi balon jalan di laptop. Yang dikirim ke Gemini cuma potongan kecil balonnya, dan itu langsung dari laptopmu ke Google, bukan lewat server kami.',
+    a: 'Nggak. Deteksi balon jalan di laptop. Yang dikirim keluar cuma potongan kecil balonnya, langsung dari laptopmu ke layanan AI, bukan lewat server kami.',
   },
   {
     cat: 'privasi',
-    q: 'API key Gemini itu apa? Harus bayar?',
-    a: 'Kunci untuk memakai Gemini milik Google. Bisa dibuat gratis di Google AI Studio, dan untuk pemakaian wajar biasanya cukup di kuota gratisnya.',
+    q: 'API key itu apa? Harus bayar?',
+    a: 'Key AI-nya. DaikanTL pakai Gemini, dan key-nya bisa dibuat gratis di Google AI Studio — untuk pemakaian wajar biasanya cukup di kuota gratisnya.',
   },
   {
     cat: 'lisensi',
@@ -49,6 +49,6 @@ export const faqs = [
   {
     cat: 'teknis',
     q: 'Ganti laptop, lisensinya hilang?',
-    a: 'Nggak. Key tetap berlaku sampai masa aktifnya habis. Tinggal aktifkan lagi di laptop yang baru.',
+    a: 'Nggak. Key tetap berlaku sampai masa aktifnya habis. Cukup pakai key yang sama di laptop baru.',
   },
 ]
