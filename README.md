@@ -33,13 +33,15 @@ Di template EmailJS, set **To Email** = `{{to_email}}` dan pakai
 `{{to_name}}`, `{{plan}}`, `{{license_key}}`, `{{expires}}`, `{{download_url}}` di isi email.
 Kalau variabel kosong, pengiriman email dilewati dan key tetap tampil di halaman.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers)
 
 - Build command: `npm run build`
-- Output directory: `dist`
+- Deploy command: `npx wrangler deploy`
 - Environment variables: `NODE_VERSION=22` (+ `VITE_EMAILJS_*` kalau dipakai)
 
-`public/_redirects` sudah mengarahkan semua route ke `index.html`, jadi refresh di `/harga` dll tidak 404.
+`wrangler.jsonc` menyajikan `dist/` sebagai static assets dengan
+`not_found_handling: "single-page-application"`, jadi refresh di `/harga` dll tidak 404.
+Jangan pakai `_redirects` untuk SPA di Workers — aturan `/* /index.html 200` dianggap loop.
 
 ## Catatan
 
