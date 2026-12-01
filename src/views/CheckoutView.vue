@@ -97,117 +97,113 @@ async function copyKey() {
 }
 
 onUnmounted(() => clearInterval(timer))
-
-const inputClass = 'mt-2 w-full rounded-lg border bg-panel-2 px-4 py-3 text-sm outline-none focus:border-accent'
 </script>
 
 <template>
-  <section class="mx-auto max-w-6xl px-5 pt-16 pb-20 sm:pt-20">
-    <p class="mb-4 text-xs text-muted"><RouterLink to="/harga" class="hover:text-white">Harga</RouterLink> / Checkout</p>
+  <section class="mx-auto max-w-6xl px-5 pt-10 pb-20 sm:pt-14">
+    <p class="label mb-5"><RouterLink to="/harga" class="underline underline-offset-4 hover:text-ink">Harga</RouterLink> / Checkout</p>
     <SectionHeading as="h1" title="Isi data, bayar, selesai." sub="Lisensi dikirim ke emailmu, dan langsung tampil di halaman ini setelah bayar." />
 
     <!-- Selesai -->
-    <div v-if="step === 'done'" class="mt-10 max-w-2xl rounded-2xl border border-accent/40 bg-panel p-8" role="status">
-      <i class="fa-solid fa-circle-check text-3xl text-accent"></i>
-      <h2 class="mt-4 text-2xl font-bold">Pembayaran masuk. Ini lisensimu.</h2>
-      <p class="mt-1 text-muted">{{ plan.name }} · aktif sampai <b class="text-white">{{ formatDate(license.expiresAt) }}</b></p>
+    <div v-if="step === 'done'" class="panel mt-10 max-w-2xl p-8" role="status">
+      <p class="label text-red">pembayaran diterima</p>
+      <h2 class="mt-2 text-3xl font-black">Ini lisensimu.</h2>
+      <p class="mt-1 text-ink-2">{{ plan.name }} · aktif sampai <b class="text-ink">{{ formatDate(license.expiresAt) }}</b></p>
       <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-        <code class="flex-1 rounded-lg border border-line bg-panel-2 px-4 py-3 text-center font-mono text-lg tracking-wider">{{ license.key }}</code>
-        <button class="rounded-lg bg-panel-2 px-5 py-3 text-sm font-semibold hover:bg-line" @click="copyKey">
+        <code class="flex-1 border-2 border-ink bg-white px-4 py-3 text-center font-mono text-lg tracking-wider">{{ license.key }}</code>
+        <button class="btn btn-ink" @click="copyKey">
           <i :class="copied ? 'fa-solid fa-check' : 'fa-regular fa-copy'"></i> {{ copied ? 'Tersalin' : 'Salin' }}
         </button>
       </div>
       <p class="mt-4 text-sm" aria-live="polite">
-        <span v-if="emailState === 'sending'" class="text-muted"><i class="fa-solid fa-spinner fa-spin"></i> Mengirim ke {{ license.email }}...</span>
-        <span v-else-if="emailState === 'sent'" class="text-accent"><i class="fa-solid fa-envelope-circle-check"></i> Lisensi juga sudah dikirim ke <b>{{ license.email }}</b>.</span>
-        <span v-else-if="emailState === 'failed'" class="text-brand">
+        <span v-if="emailState === 'sending'" class="text-ink-2"><i class="fa-solid fa-spinner fa-spin"></i> Mengirim ke {{ license.email }}...</span>
+        <span v-else-if="emailState === 'sent'"><i class="fa-solid fa-envelope-circle-check text-red"></i> Lisensi juga sudah dikirim ke <b>{{ license.email }}</b>.</span>
+        <span v-else-if="emailState === 'failed'" class="text-red">
           Email gagal terkirim. Key di atas tetap bisa disalin.
           <button class="ml-1 underline" @click="sendEmail">Kirim ulang</button>
         </span>
-        <span v-else class="text-muted">Mode demo: email belum dikonfigurasi, jadi simpan key di atas.</span>
+        <span v-else class="text-ink-2">Mode demo: email belum dikonfigurasi, jadi simpan key di atas.</span>
       </p>
-      <RouterLink to="/download" class="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 font-semibold hover:bg-brand-dark">
-        Download sekarang <i class="fa-solid fa-arrow-right text-xs"></i>
-      </RouterLink>
+      <RouterLink to="/download" class="btn btn-red mt-6">Download sekarang</RouterLink>
     </div>
 
     <!-- Form -->
     <div v-else class="mt-10 grid gap-6 lg:grid-cols-[1fr_360px]">
-      <form novalidate class="flex flex-col gap-6 rounded-2xl border border-line bg-panel p-6 sm:p-8" @submit.prevent="submit">
-        <fieldset>
-          <legend class="font-bold">01 Informasi pembeli</legend>
-          <div class="mt-4 grid gap-4 sm:grid-cols-2">
-            <label class="text-sm text-muted">Nama lengkap
-              <input v-model="form.name" autocomplete="name" :aria-invalid="!!errors.name" :class="[inputClass, errors.name ? 'border-brand' : 'border-line']" class="text-white" />
-              <span v-if="errors.name" class="mt-1 block text-xs text-brand">{{ errors.name }}</span>
+      <form novalidate class="flex min-w-0 flex-col gap-8" @submit.prevent="submit">
+        <fieldset class="min-w-0 border-t-2 border-ink pt-4">
+          <legend class="float-left mb-4 w-full text-lg font-bold"><span class="mr-2 font-mono text-red">1</span>Data pembeli</legend>
+          <div class="clear-both grid gap-4 sm:grid-cols-2">
+            <label class="text-sm font-medium">Nama lengkap
+              <input v-model="form.name" autocomplete="name" :aria-invalid="!!errors.name" class="field mt-1.5" />
+              <span v-if="errors.name" class="mt-1 block text-xs text-red">{{ errors.name }}</span>
             </label>
-            <label class="text-sm text-muted">Email
-              <input v-model="form.email" type="email" autocomplete="email" :aria-invalid="!!errors.email" :class="[inputClass, errors.email ? 'border-brand' : 'border-line']" class="text-white" />
-              <span class="mt-1 block text-xs" :class="errors.email ? 'text-brand' : ''">{{ errors.email || 'Lisensi dikirim ke alamat ini. Pastikan nggak typo.' }}</span>
+            <label class="text-sm font-medium">Email
+              <input v-model="form.email" type="email" autocomplete="email" :aria-invalid="!!errors.email" class="field mt-1.5" />
+              <span class="mt-1 block text-xs font-normal" :class="errors.email ? 'text-red' : 'text-ink-2'">{{ errors.email || 'Lisensi dikirim ke alamat ini. Pastikan nggak typo.' }}</span>
             </label>
           </div>
         </fieldset>
 
-        <fieldset>
-          <legend class="font-bold">Durasi</legend>
-          <div class="mt-4 grid grid-cols-2 gap-3">
+        <fieldset class="min-w-0 border-t-2 border-ink pt-4">
+          <legend class="float-left mb-4 w-full text-lg font-bold"><span class="mr-2 font-mono text-red">2</span>Durasi</legend>
+          <div class="clear-both grid grid-cols-2 gap-3">
             <label v-for="id in ['pro-1', 'pro-3']" :key="id"
-              class="cursor-pointer rounded-xl border p-4 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent"
-              :class="planId === id ? 'border-accent bg-accent/10' : 'border-line bg-panel-2'">
+              class="cursor-pointer border-2 p-4 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-red"
+              :class="planId === id ? 'border-ink bg-ink text-paper' : 'border-ink/25 bg-white hover:border-ink'">
               <input v-model="planId" type="radio" name="plan" :value="id" class="sr-only" />
-              <span class="block font-semibold">{{ plans[id].months }} bulan</span>
-              <span class="text-muted">{{ formatRupiah(plans[id].price) }}</span>
+              <span class="block font-bold">{{ plans[id].months }} bulan</span>
+              <span :class="planId === id ? 'text-paper/65' : 'text-ink-2'">{{ formatRupiah(plans[id].price) }}</span>
             </label>
           </div>
         </fieldset>
 
-        <fieldset>
-          <legend class="font-bold">02 Metode pembayaran</legend>
-          <div class="mt-4 grid gap-3 sm:grid-cols-3">
+        <fieldset class="min-w-0 border-t-2 border-ink pt-4">
+          <legend class="float-left mb-4 w-full text-lg font-bold"><span class="mr-2 font-mono text-red">3</span>Metode pembayaran</legend>
+          <div class="clear-both grid gap-3 sm:grid-cols-3">
             <PaymentMethod v-for="m in methods" :key="m.value" v-model="form.method" v-bind="m" />
           </div>
         </fieldset>
 
-        <fieldset>
-          <legend class="font-bold">03 Kode promo <span class="font-normal text-muted">(opsional)</span></legend>
-          <div class="mt-4 flex gap-3">
+        <fieldset class="min-w-0 border-t-2 border-ink pt-4">
+          <legend class="float-left mb-4 w-full text-lg font-bold"><span class="mr-2 font-mono text-red">4</span>Kode promo <span class="text-sm font-normal text-ink-2">(opsional)</span></legend>
+          <div class="clear-both flex gap-3">
             <label for="promo" class="sr-only">Kode promo</label>
-            <input id="promo" v-model="promoInput" placeholder="Coba: DEMO10" class="flex-1 rounded-lg border border-line bg-panel-2 px-4 py-3 text-sm uppercase outline-none focus:border-accent" @keydown.enter.prevent="applyPromo" />
-            <button type="button" class="rounded-lg bg-accent/15 px-5 text-sm font-semibold text-accent hover:bg-accent/25" @click="applyPromo">Terapkan</button>
+            <input id="promo" v-model="promoInput" placeholder="Coba: DEMO10" class="field flex-1 uppercase" @keydown.enter.prevent="applyPromo" />
+            <button type="button" class="btn" @click="applyPromo">Terapkan</button>
           </div>
-          <p v-if="promoMsg" class="mt-2 text-xs" :class="promo ? 'text-accent' : 'text-brand'">{{ promoMsg }}</p>
+          <p v-if="promoMsg" class="mt-2 text-xs" :class="promo ? 'text-ink' : 'text-red'">{{ promoMsg }}</p>
         </fieldset>
 
-        <button class="rounded-lg bg-brand px-5 py-3 font-semibold transition hover:bg-brand-dark lg:hidden">Bayar {{ formatRupiah(totals.total) }}</button>
+        <button class="btn btn-red lg:hidden">Bayar {{ formatRupiah(totals.total) }}</button>
       </form>
 
       <CheckoutSummary :plan="plan" :totals="totals">
-        <button class="mt-6 hidden w-full rounded-lg bg-brand px-5 py-3 font-semibold transition hover:bg-brand-dark lg:block" @click="submit">
-          Bayar {{ formatRupiah(totals.total) }} <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
+        <button class="btn btn-red mt-6 hidden w-full !border-red lg:flex" @click="submit">
+          Bayar {{ formatRupiah(totals.total) }}
         </button>
-        <p class="mt-4 flex items-center gap-2 text-xs text-muted"><i class="fa-solid fa-lock"></i> Mode demo — pembayaran disimulasikan.</p>
+        <p class="mt-4 font-mono text-xs text-paper/50">Mode demo — pembayaran disimulasikan.</p>
       </CheckoutSummary>
     </div>
   </section>
 
   <!-- Modal pembayaran -->
-  <div v-if="step === 'pending'" class="fixed inset-0 z-50 grid place-items-center bg-black/70 p-5 backdrop-blur-sm" @keydown.esc="cancel">
-    <div role="dialog" aria-modal="true" aria-labelledby="pay-title" class="w-full max-w-sm rounded-2xl border border-line bg-panel p-7 text-center">
-      <h2 id="pay-title" class="text-lg font-bold">Nunggu pembayaran...</h2>
-      <p class="mt-1 text-sm text-muted">Selesaikan dalam <b class="font-mono text-white">{{ remaining }}</b></p>
-      <div class="mx-auto mt-6 grid h-40 w-40 place-items-center rounded-xl bg-white text-ink">
+  <div v-if="step === 'pending'" class="fixed inset-0 z-50 grid place-items-center bg-ink/70 p-5" @keydown.esc="cancel">
+    <div role="dialog" aria-modal="true" aria-labelledby="pay-title" class="panel w-full max-w-sm p-7 text-center">
+      <h2 id="pay-title" class="text-lg font-black">Menunggu pembayaran</h2>
+      <p class="mt-1 text-sm text-ink-2">Selesaikan dalam <b class="font-mono text-ink">{{ remaining }}</b></p>
+      <div class="mx-auto mt-6 grid h-40 w-40 place-items-center border-2 border-ink bg-white">
         <i v-if="form.method === 'qris'" class="fa-solid fa-qrcode text-[110px]"></i>
         <div v-else class="px-3">
-          <p class="text-xs text-gray-500">{{ form.method === 'va' ? 'Nomor VA' : 'Kode bayar' }}</p>
+          <p class="text-xs text-ink-2">{{ form.method === 'va' ? 'Nomor VA' : 'Kode bayar' }}</p>
           <p class="mt-1 font-mono text-lg font-bold">{{ order.payCode || order.id }}</p>
         </div>
       </div>
-      <p class="mt-4 text-2xl font-extrabold">{{ formatRupiah(order.total) }}</p>
-      <p class="text-xs text-muted">{{ order.id }}</p>
-      <button :disabled="paying" autofocus class="mt-6 w-full rounded-lg bg-brand px-5 py-3 font-semibold hover:bg-brand-dark disabled:opacity-60" @click="pay">
+      <p class="mt-4 text-3xl font-black">{{ formatRupiah(order.total) }}</p>
+      <p class="label">{{ order.id }}</p>
+      <button :disabled="paying" autofocus class="btn btn-red mt-6 w-full" @click="pay">
         <i v-if="paying" class="fa-solid fa-spinner fa-spin"></i> {{ paying ? 'Mengecek...' : 'Simulasikan pembayaran berhasil' }}
       </button>
-      <button :disabled="paying" class="mt-2 w-full rounded-lg px-5 py-2 text-sm text-muted hover:text-white" @click="cancel">Batal</button>
+      <button :disabled="paying" class="mt-3 w-full py-2 text-sm text-ink-2 underline underline-offset-4 hover:text-ink" @click="cancel">Batal</button>
     </div>
   </div>
 </template>

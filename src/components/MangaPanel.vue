@@ -35,6 +35,6 @@ defineProps({
         <text x="218" y="68" font-size="15">会えるよね?</text>
       </template>
     </g>
-    <rect v-if="boxes" x="160" y="14" width="116" height="78" fill="#ef354222" stroke="#ef3542" stroke-width="2" />
+    <rect v-if="boxes" x="160" y="14" width="116" height="78" fill="#d52a1e22" stroke="#d52a1e" stroke-width="2" />
   </svg>
 </template>

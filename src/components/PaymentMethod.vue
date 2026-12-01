@@ -10,15 +10,12 @@ const model = defineModel()
 
 <template>
   <label
-    class="flex cursor-pointer flex-col gap-2 rounded-xl border p-4 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent"
-    :class="model === value ? 'border-accent bg-accent/10' : 'border-line bg-panel-2 hover:border-muted'"
+    class="flex cursor-pointer flex-col gap-1.5 border-2 p-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-red"
+    :class="model === value ? 'border-ink bg-ink text-paper' : 'border-ink/25 bg-white hover:border-ink'"
   >
     <input v-model="model" type="radio" name="method" :value="value" class="sr-only" />
-    <span class="flex items-center justify-between">
-      <i :class="[icon, model === value ? 'text-accent' : '']" class="text-lg"></i>
-      <i v-if="model === value" class="fa-solid fa-circle-check text-accent"></i>
-    </span>
-    <span class="text-sm font-semibold">{{ label }}</span>
-    <span v-if="hint" class="text-xs text-muted">{{ hint }}</span>
+    <i :class="icon" class="text-lg" aria-hidden="true"></i>
+    <span class="text-sm font-bold">{{ label }}</span>
+    <span v-if="hint" class="text-xs" :class="model === value ? 'text-paper/65' : 'text-ink-2'">{{ hint }}</span>
   </label>
 </template>

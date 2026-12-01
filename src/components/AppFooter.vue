@@ -2,7 +2,6 @@
 import { release } from '../data/download.js'
 
 const links = [
-  { to: '/', label: 'Beranda' },
   { to: '/fitur', label: 'Fitur' },
   { to: '/harga', label: 'Harga' },
   { to: '/download', label: 'Download' },
@@ -12,27 +11,24 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="border-t border-line">
-    <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-10 md:flex-row md:items-start md:justify-between">
+  <footer class="bg-ink text-paper">
+    <div class="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-[1fr_auto_auto] md:gap-16">
       <div>
-        <p class="font-bold">Daikan<span class="text-brand">TL</span></p>
-        <p class="mt-1 text-sm text-muted">Beda bahasa. Tetap satu cerita.</p>
+        <p class="text-2xl font-black">DaikanTL</p>
+        <p class="mt-2 max-w-xs text-sm text-paper/60">Penerjemah manga Jepang ke Bahasa Indonesia, jalan di laptop Windows.</p>
       </div>
-      <nav aria-label="Navigasi footer" class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-        <RouterLink v-for="link in links" :key="link.to" :to="link.to" class="hover:text-white">{{ link.label }}</RouterLink>
+      <nav aria-label="Navigasi footer" class="flex flex-col gap-2 text-sm">
+        <RouterLink v-for="link in links" :key="link.to" :to="link.to" class="text-paper/70 hover:text-paper">{{ link.label }}</RouterLink>
       </nav>
-      <p class="flex items-center gap-2 text-sm text-accent">
-        <i class="fa-brands fa-windows"></i> v{{ release.version }} untuk Windows
-      </p>
-    </div>
-    <div class="mx-auto flex max-w-6xl flex-col gap-3 border-t border-line px-5 py-5 text-xs text-muted sm:flex-row sm:justify-between">
-      <p>© {{ year }} DaikanTL · Tugas Besar Desain Web</p>
-      <div class="flex gap-4">
-        <a href="https://github.com/gathan101/PriesstessTL" target="_blank" rel="noreferrer" class="hover:text-white">
-          <i class="fa-brands fa-github"></i> GitHub
+      <div class="flex flex-col gap-2 text-sm">
+        <a href="https://github.com/gathan101/PriesstessTL" target="_blank" rel="noreferrer" class="text-paper/70 hover:text-paper">
+          <i class="fa-brands fa-github"></i> Source di GitHub
         </a>
-        <RouterLink to="/faq" class="hover:text-white">Bantuan</RouterLink>
+        <span class="font-mono text-xs text-paper/50">v{{ release.version }} · Windows 10/11</span>
       </div>
+    </div>
+    <div class="border-t border-paper/15">
+      <p class="mx-auto max-w-6xl px-5 py-5 font-mono text-xs text-paper/50">© {{ year }} DaikanTL · Tugas Besar Desain Web</p>
     </div>
   </footer>
 </template>

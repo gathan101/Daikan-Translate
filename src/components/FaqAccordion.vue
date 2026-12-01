@@ -12,21 +12,21 @@ const toggle = (i) => (openIndex.value = openIndex.value === i ? -1 : i)
 </script>
 
 <template>
-  <div class="flex flex-col gap-3">
-    <div v-for="(item, i) in items" :key="item.q" class="rounded-xl border border-line bg-panel">
+  <div class="border-t-2 border-ink">
+    <div v-for="(item, i) in items" :key="item.q" class="border-b border-ink/25">
       <h3>
         <button
           :id="`faq-btn-${i}`"
-          class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold"
+          class="flex w-full items-center justify-between gap-4 py-5 text-left text-lg font-bold"
           :aria-expanded="openIndex === i"
           :aria-controls="`faq-panel-${i}`"
           @click="toggle(i)"
         >
           {{ item.q }}
-          <i class="fa-solid fa-chevron-down text-xs text-muted transition" :class="openIndex === i ? 'rotate-180' : ''"></i>
+          <span class="shrink-0 font-mono text-xl text-red" aria-hidden="true">{{ openIndex === i ? '−' : '+' }}</span>
         </button>
       </h3>
-      <div v-show="openIndex === i" :id="`faq-panel-${i}`" role="region" :aria-labelledby="`faq-btn-${i}`" class="px-5 pb-5 text-sm leading-relaxed text-muted">
+      <div v-show="openIndex === i" :id="`faq-panel-${i}`" role="region" :aria-labelledby="`faq-btn-${i}`" class="max-w-2xl pb-6 leading-relaxed text-ink-2">
         {{ item.a }}
       </div>
     </div>

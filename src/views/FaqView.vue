@@ -18,17 +18,17 @@ function ask() {
 </script>
 
 <template>
-  <section class="mx-auto max-w-6xl px-5 pt-16 pb-12 sm:pt-24">
-    <SectionHeading as="h1" center eyebrow="FAQ" title="Sebelum mulai, yuk kenalan." sub="Yang paling sering ditanya. Kalau belum kejawab, tanya langsung di bawah." />
+  <section class="mx-auto max-w-6xl px-5 pt-12 pb-10 sm:pt-16">
+    <SectionHeading as="h1" eyebrow="FAQ" title="Yang sering ditanya." sub="Kalau belum kejawab di sini, tanya langsung di bawah." />
   </section>
 
-  <section class="mx-auto grid max-w-5xl gap-6 px-5 pb-12 md:grid-cols-[220px_1fr]">
-    <nav aria-label="Kategori FAQ" class="flex gap-2 overflow-x-auto md:flex-col">
+  <section class="mx-auto grid max-w-6xl gap-8 px-5 pb-16 md:grid-cols-[220px_1fr]">
+    <nav aria-label="Kategori FAQ" class="flex gap-2 overflow-x-auto md:flex-col md:gap-0">
       <button
         v-for="t in tabs"
         :key="t.id"
-        class="shrink-0 rounded-lg px-4 py-2.5 text-left text-sm transition"
-        :class="active === t.id ? 'bg-brand/15 font-semibold text-brand' : 'text-muted hover:bg-panel hover:text-white'"
+        class="shrink-0 border-2 px-4 py-2 text-left text-sm md:border-0 md:border-l-4 md:py-2.5"
+        :class="active === t.id ? 'border-ink font-bold md:border-red' : 'border-ink/20 text-ink-2 hover:text-ink md:border-ink/10'"
         :aria-pressed="active === t.id"
         @click="active = t.id"
       >{{ t.label }}</button>
@@ -36,16 +36,16 @@ function ask() {
     <FaqAccordion :items="items" />
   </section>
 
-  <section class="mx-auto max-w-5xl px-5 pb-20">
-    <div class="rounded-2xl border border-accent/30 bg-gradient-to-r from-accent/10 to-panel p-8">
-      <h2 class="text-xl font-bold">Masih ada yang mengganjal?</h2>
-      <p class="mt-1 text-sm text-muted">Tulis pertanyaanmu, nanti dijawab lewat email.</p>
-      <form class="mt-5 flex flex-col gap-3 sm:flex-row" @submit.prevent="ask">
+  <section class="mx-auto max-w-6xl px-5 pb-20">
+    <div class="bg-ink p-8 text-paper sm:p-10">
+      <h2 class="text-2xl font-black">Masih ada yang mengganjal?</h2>
+      <p class="mt-1 text-sm text-paper/65">Tulis pertanyaanmu, nanti dijawab lewat email.</p>
+      <form class="mt-6 flex flex-col gap-3 sm:flex-row" @submit.prevent="ask">
         <label for="question" class="sr-only">Pertanyaan</label>
-        <input id="question" v-model="question" required minlength="5" placeholder="Tulis pertanyaanmu..." class="flex-1 rounded-lg border border-line bg-panel-2 px-4 py-3 text-sm outline-none focus:border-accent" @input="sent = false" />
-        <button class="rounded-lg bg-accent/20 px-5 py-3 text-sm font-semibold text-accent hover:bg-accent/30">Kirim</button>
+        <input id="question" v-model="question" required minlength="5" placeholder="Tulis pertanyaanmu..." class="field flex-1 !border-paper" @input="sent = false" />
+        <button class="btn btn-red !border-red">Kirim</button>
       </form>
-      <p v-if="sent" class="mt-3 text-sm text-accent" role="status"><i class="fa-solid fa-check"></i> Makasih, pertanyaanmu sudah masuk.</p>
+      <p v-if="sent" class="mt-3 text-sm" role="status"><i class="fa-solid fa-check text-red"></i> Makasih, pertanyaanmu sudah masuk.</p>
     </div>
   </section>
 </template>

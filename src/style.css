@@ -1,22 +1,101 @@
 @import "tailwindcss";
 
+/* Arah visual: halaman manga cetak — kertas, tinta hitam, satu warna merah. */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-ink: #0d0d0f;
-  --color-panel: #141416;
-  --color-panel-2: #1c1c1f;
-  --color-line: #29292c;
-  --color-muted: #8b8b90;
-  --color-brand: #ef3542;
-  --color-brand-dark: #c92733;
-  --color-accent: #43a9e3;
+  --font-sans: "Zen Kaku Gothic New", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-paper: #f4f0e6;
+  --color-paper-2: #e9e3d4;
+  --color-ink: #16130f;
+  --color-ink-2: #5c564b;
+  --color-red: #d52a1e;
+  --color-red-dark: #b01f15;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
 }
 
 ::selection {
-  background: var(--color-brand);
+  background: var(--color-red);
   color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .panel {
+    border: 2px solid var(--color-ink);
+    background: var(--color-paper);
+  }
+
+  /* Screentone: titik halftone seperti di manga. */
+  .tone {
+    background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 22%, transparent) 1px, transparent 1.4px);
+    background-size: 7px 7px;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-ink-2);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid var(--color-ink);
+    padding: 0.75rem 1.25rem;
+    font-weight: 700;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .btn:hover {
+    background: var(--color-paper-2);
+  }
+  .btn:disabled {
+    opacity: 0.6;
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-ink:hover {
+    background: #2e2a24;
+  }
+  .btn-red {
+    background: var(--color-red);
+    color: #fff;
+  }
+  .btn-red:hover {
+    background: var(--color-red-dark);
+  }
+
+  .field {
+    width: 100%;
+    border: 2px solid var(--color-ink);
+    background: #fff;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9rem;
+    color: var(--color-ink);
+    outline: none;
+  }
+  .field:focus {
+    border-color: var(--color-red);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-red);
+  }
 }

@@ -9,13 +9,13 @@ defineProps({
 </script>
 
 <template>
-  <article class="flex flex-col rounded-xl border border-line bg-panel p-6 transition hover:-translate-y-0.5 hover:border-brand/50">
-    <div class="flex items-start justify-between">
-      <span class="grid h-10 w-10 place-items-center rounded-lg bg-brand/15 text-brand"><i :class="icon"></i></span>
-      <span v-if="tag" class="text-[10px] font-semibold uppercase tracking-widest text-muted">{{ tag }}</span>
+  <article class="panel flex flex-col p-6">
+    <div class="flex items-center gap-3">
+      <i :class="icon" class="text-red" aria-hidden="true"></i>
+      <span v-if="tag" class="label">{{ tag }}</span>
     </div>
-    <h3 class="mt-5 font-bold">{{ title }}</h3>
-    <p class="mt-2 text-sm leading-relaxed text-muted">{{ body }}</p>
-    <p v-if="note" class="mt-auto pt-5 text-xs text-accent">{{ note }}</p>
+    <h3 class="mt-4 text-lg font-bold">{{ title }}</h3>
+    <p class="mt-2 text-sm leading-relaxed text-ink-2">{{ body }}</p>
+    <p v-if="note" class="mt-auto border-t border-ink/20 pt-3 text-xs text-ink-2">{{ note }}</p>
   </article>
 </template>
