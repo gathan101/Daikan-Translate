@@ -19,7 +19,7 @@ watch(() => route.path, () => (open.value = false))
   <header class="sticky top-0 z-40 border-b-2 border-ink bg-paper">
     <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5" aria-label="Navigasi utama">
       <RouterLink to="/" class="flex items-center gap-2.5">
-        <img src="/logo.svg" alt="" class="h-7 w-7" />
+        <img src="/logo.png" alt="" class="h-7 w-7" />
         <span class="text-lg font-black tracking-tight">DaikanTL</span>
         <span class="label hidden sm:inline">v{{ release.version }}</span>
       </RouterLink>
