@@ -19,6 +19,9 @@ const scrollTabs = (dir) => nav.value?.scrollBy({ left: dir * 160, behavior: 'sm
 
   <section class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 pb-16 md:grid-cols-[220px_1fr]">
     <div class="flex items-center gap-2 md:block">
+      <button type="button" aria-label="Geser kategori ke kiri" class="shrink-0 border-2 border-ink/25 p-1.5 hover:border-ink md:hidden" @click="scrollTabs(-1)">
+        <i class="fa-solid fa-chevron-left text-xs"></i>
+      </button>
       <nav ref="nav" aria-label="Kategori FAQ" class="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-2 [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-ink/10 [&::-webkit-scrollbar-thumb]:bg-ink/40 md:flex-col md:gap-0">
         <button
           v-for="t in tabs"
@@ -29,14 +32,9 @@ const scrollTabs = (dir) => nav.value?.scrollBy({ left: dir * 160, behavior: 'sm
           @click="active = t.id"
         >{{ t.label }}</button>
       </nav>
-      <div class="flex shrink-0 flex-col gap-1 md:hidden">
-        <button type="button" aria-label="Geser kategori ke kiri" class="border-2 border-ink/25 p-1.5 hover:border-ink" @click="scrollTabs(-1)">
-          <i class="fa-solid fa-chevron-left text-xs"></i>
-        </button>
-        <button type="button" aria-label="Geser kategori ke kanan" class="border-2 border-ink/25 p-1.5 hover:border-ink" @click="scrollTabs(1)">
-          <i class="fa-solid fa-chevron-right text-xs"></i>
-        </button>
-      </div>
+      <button type="button" aria-label="Geser kategori ke kanan" class="shrink-0 border-2 border-ink/25 p-1.5 hover:border-ink md:hidden" @click="scrollTabs(1)">
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
     </div>
     <FaqAccordion :items="items" />
   </section>
