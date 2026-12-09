@@ -13,7 +13,7 @@ const modes = [
   <figure class="panel flex flex-col">
     <div class="flex items-center justify-between gap-3 border-b-2 border-ink px-4 py-2.5">
       <figcaption class="label">
-        {{ mode === 'original' ? 'teks asli, balon terdeteksi' : 'setelah lewat DaikanTL' }}
+        {{ mode === 'original' ? 'teks asli, bubble text terdeteksi' : 'setelah lewat DaikanTL' }}
       </figcaption>
       <div role="radiogroup" aria-label="Tampilan panel" class="flex border-2 border-ink">
         <button

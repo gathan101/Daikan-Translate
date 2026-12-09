@@ -5,14 +5,14 @@ import CtaBand from '../components/CtaBand.vue'
 import MangaPanel from '../components/MangaPanel.vue'
 
 const privacy = [
-  'Deteksi balon jalan di laptop, bukan di server orang.',
-  'Cuma crop balon yang dikirim keluar, bukan halaman penuh.',
+  'Deteksi bubble text jalan di laptop, bukan di server orang.',
+  'Cuma crop bubble text yang dikirim keluar, bukan halaman penuh.',
   'API key disimpan di perangkat, bukan di akun kami.',
 ]
 
 const features = [
   { icon: 'fa-solid fa-key', tag: 'Bawa key sendiri', title: 'Atur gaya terjemahannya.', body: 'Mau hasilnya lebih santai atau lebih formal? Pilih gaya terjemahan atau tulis prompt sendiri.', note: 'Key cuma disimpan di perangkat.' },
-  { icon: 'fa-regular fa-comment', tag: 'Typesetting', title: 'Pas di setiap balon.', body: 'Oval, kotak, atau teks vertikal. Font menyesuaikan ruang yang ada.', note: 'Bisa digeser dan di-resize manual.' },
+  { icon: 'fa-regular fa-comment', tag: 'Typesetting', title: 'Pas di setiap bubble text.', body: 'Oval, kotak, atau teks vertikal. Font menyesuaikan ruang yang ada.', note: 'Bisa digeser dan di-resize manual.' },
   { icon: 'fa-solid fa-layer-group', tag: 'Multi-page', title: 'Satu chapter, sekali jalan.', body: 'Semua halaman diantre, kamu bisa ninggalin sambil ngerjain hal lain.', note: 'Batch satu chapter ada di Pro.' },
   { icon: 'fa-solid fa-file-export', tag: 'Export', title: 'Baca di mana saja.', body: 'Export PNG, JPEG, atau WebP, lalu unggah ke tempat biasamu.', note: 'JPEG & WebP ada di Pro.' },
 ]
@@ -35,7 +35,7 @@ const features = [
       </div>
       <figure class="panel p-3">
         <figcaption class="label mb-2 flex justify-between">
-          <span>deteksi lokal</span><span class="text-red">1 balon</span>
+          <span>deteksi lokal</span><span class="text-red">1 bubble text</span>
         </figcaption>
         <MangaPanel boxes class="border-2 border-ink" />
         <p class="mt-2 text-xs text-ink-2">Kotak merah = area yang dikirim keluar. Sisanya tetap di laptop.</p>

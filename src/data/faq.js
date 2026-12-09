@@ -9,7 +9,7 @@ export const faqs = [
   {
     cat: 'umum',
     q: 'DaikanTL ini buat apa, sih?',
-    a: 'Buat nerjemahin halaman manga Jepang ke Bahasa Indonesia. Balon dideteksi otomatis, teksnya dibaca dan diterjemahkan AI, lalu ditulis ulang ke dalam balon.',
+    a: 'Buat nerjemahin halaman manga Jepang ke Bahasa Indonesia. Bubble text dideteksi otomatis, teksnya dibaca dan diterjemahkan AI, lalu ditulis ulang ke dalam bubble text.',
   },
   {
     cat: 'umum',
@@ -19,7 +19,7 @@ export const faqs = [
   {
     cat: 'privasi',
     q: 'Gambarku dikirim ke server kalian?',
-    a: 'Nggak. Deteksi balon jalan di laptop. Yang dikirim keluar cuma potongan kecil balonnya, langsung dari laptopmu ke layanan AI, bukan lewat server kami.',
+    a: 'Nggak. Deteksi bubble text jalan di laptop. Yang dikirim keluar cuma potongan kecil bubble text-nya, langsung dari laptopmu ke layanan AI, bukan lewat server kami.',
   },
   {
     cat: 'privasi',

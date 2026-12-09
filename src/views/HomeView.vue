@@ -5,14 +5,14 @@ import { release } from '../data/download.js'
 
 const steps = [
   { num: '1', title: 'Masukkan halaman', body: 'Tarik satu gambar, atau satu folder chapter sekaligus.', span: 'md:col-span-3' },
-  { num: '2', title: 'Balon ketemu sendiri', body: 'Deteksi jalan di laptop. Kalau ada yang meleset, tinggal geser kotaknya.', span: 'md:col-span-4' },
-  { num: '3', title: 'Terjemah, lalu export', body: 'Teks Indonesia masuk ke balon dengan ukuran font yang pas, lalu disimpan jadi gambar.', span: 'md:col-span-5' },
+  { num: '2', title: 'Bubble text ketemu sendiri', body: 'Deteksi jalan di laptop. Kalau ada yang meleset, tinggal geser kotaknya.', span: 'md:col-span-4' },
+  { num: '3', title: 'Terjemah, lalu export', body: 'Teks Indonesia masuk ke bubble text dengan ukuran font yang pas, lalu disimpan jadi gambar.', span: 'md:col-span-5' },
 ]
 
 const points = [
-  { title: 'Halamanmu nggak diunggah.', body: 'Yang keluar dari laptop cuma potongan balon kecil, langsung ke layanan AI. Nggak lewat server kami.' },
+  { title: 'Halamanmu nggak diunggah.', body: 'Yang keluar dari laptop cuma potongan bubble text kecil, langsung ke layanan AI. Nggak lewat server kami.' },
   { title: 'Pakai API key sendiri.', body: 'Key disimpan di perangkatmu. Nggak ada kuota rebutan, nggak ada tagihan dari kami.' },
-  { title: 'Teks dirapikan otomatis.', body: 'Font menyesuaikan bentuk balon: oval, kotak, atau vertikal. Yang kurang pas bisa diedit manual.' },
+  { title: 'Teks dirapikan otomatis.', body: 'Font menyesuaikan bentuk bubble text: oval, kotak, atau vertikal. Yang kurang pas bisa diedit manual.' },
 ]
 </script>
 
@@ -24,7 +24,7 @@ const points = [
         Baca manga Jepang dalam <span class="text-red">Bahasa Indonesia.</span>
       </h1>
       <p class="mt-6 max-w-md text-lg text-ink-2">
-        DaikanTL menemukan balon teks, menerjemahkan isinya, lalu menulis ulang ke dalam balon. Semua dari laptopmu.
+        DaikanTL menemukan bubble text, menerjemahkan isinya, lalu menulis ulang ke dalam bubble text-nya. Semua dari laptopmu.
       </p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <RouterLink to="/download" class="btn btn-red">
