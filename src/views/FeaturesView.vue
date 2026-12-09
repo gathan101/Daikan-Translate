@@ -5,7 +5,7 @@ import CtaBand from '../components/CtaBand.vue'
 import MangaPanel from '../components/MangaPanel.vue'
 
 const privacy = [
-  'Deteksi bubble text jalan di laptop, bukan di server orang.',
+  'Bubble text dideteksi di laptopmu sendiri. Nggak ada yang dikirim ke server kami.',
   'Cuma crop bubble text yang dikirim keluar, bukan halaman penuh.',
   'API key disimpan di perangkat, bukan di akun kami.',
 ]
@@ -13,8 +13,8 @@ const privacy = [
 const features = [
   { icon: 'fa-solid fa-key', tag: 'Bawa key sendiri', title: 'Atur gaya terjemahannya.', body: 'Mau hasilnya lebih santai atau lebih formal? Pilih gaya terjemahan atau tulis prompt sendiri.', note: 'Key cuma disimpan di perangkat.' },
   { icon: 'fa-regular fa-comment', tag: 'Typesetting', title: 'Pas di setiap bubble text.', body: 'Oval, kotak, atau teks vertikal. Font menyesuaikan ruang yang ada.', note: 'Bisa digeser dan di-resize manual.' },
-  { icon: 'fa-solid fa-layer-group', tag: 'Multi-page', title: 'Satu chapter, sekali jalan.', body: 'Semua halaman diantre, kamu bisa ninggalin sambil ngerjain hal lain.', note: 'Batch satu chapter ada di Pro.' },
-  { icon: 'fa-solid fa-file-export', tag: 'Export', title: 'Baca di mana saja.', body: 'Export PNG, JPEG, atau WebP, lalu unggah ke tempat biasamu.', note: 'JPEG & WebP ada di Pro.' },
+  { icon: 'fa-solid fa-layer-group', tag: 'Multi-page', title: 'Satu chapter, sekali jalan.', body: 'Semua halaman masuk antrean. Tinggal ditinggal, balik-balik sudah selesai.', note: 'Batch satu chapter ada di Pro.' },
+  { icon: 'fa-solid fa-file-export', tag: 'Export', title: 'Baca di mana saja.', body: 'Simpan sebagai PNG, JPEG, atau WebP, lalu unggah ke mana pun kamu biasa posting.', note: 'JPEG & WebP ada di Pro.' },
 ]
 </script>
 

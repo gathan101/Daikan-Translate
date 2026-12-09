@@ -14,7 +14,7 @@ export const faqs = [
   {
     cat: 'umum',
     q: 'Versi Free bedanya apa sama Pro?',
-    a: 'Free bisa dipakai buat semua alur dasar, tapi dibatasi 10 halaman per sesi dan export PNG. Pro membuka batch satu chapter, format JPEG/WebP, dan prompt custom.',
+    a: 'Free bisa semua alur dasar, tapi mentok di 10 halaman per sesi dan cuma bisa export PNG. Pro buka batch satu chapter, JPEG/WebP, dan prompt custom.',
   },
   {
     cat: 'privasi',
@@ -24,7 +24,7 @@ export const faqs = [
   {
     cat: 'privasi',
     q: 'API key itu apa? Harus bayar?',
-    a: 'Key AI-nya. DaikanTL pakai Gemini, dan key-nya bisa dibuat gratis di Google AI Studio — untuk pemakaian wajar biasanya cukup di kuota gratisnya.',
+    a: 'DaikanTL pakai Gemini. Key-nya bisa dibuat gratis di Google AI Studio, dan buat pemakaian wajar biasanya masih cukup di kuota gratis.',
   },
   {
     cat: 'lisensi',
@@ -39,12 +39,12 @@ export const faqs = [
   {
     cat: 'lisensi',
     q: 'Bisa refund nggak?',
-    a: 'Karena harganya kecil dan lisensi langsung aktif, kami nggak menyediakan refund. Sarannya, coba versi Free dulu sebelum beli.',
+    a: 'Nggak ada refund. Lisensinya aktif langsung setelah dibayar, jadi kalau ragu, pakai versi Free dulu. Fiturnya sudah cukup buat nyoba.',
   },
   {
     cat: 'teknis',
     q: 'Kenapa baru ada versi Windows?',
-    a: 'Sejauh ini yang diuji baru Windows 10/11. Versi lain nyusul kalau sudah sempat dites dengan benar.',
+    a: 'Yang sudah dites baru Windows 10/11. Platform lain nyusul, tapi belum ada tanggalnya.',
   },
   {
     cat: 'teknis',

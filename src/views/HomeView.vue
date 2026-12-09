@@ -6,7 +6,7 @@ import { release } from '../data/download.js'
 const steps = [
   { num: '1', title: 'Masukkan halaman', body: 'Tarik satu gambar, atau satu folder chapter sekaligus.', span: 'md:col-span-3' },
   { num: '2', title: 'Bubble text ketemu sendiri', body: 'Deteksi jalan di laptop. Kalau ada yang meleset, tinggal geser kotaknya.', span: 'md:col-span-4' },
-  { num: '3', title: 'Terjemah, lalu export', body: 'Teks Indonesia masuk ke bubble text dengan ukuran font yang pas, lalu disimpan jadi gambar.', span: 'md:col-span-5' },
+  { num: '3', title: 'Terjemah, lalu export', body: 'Teks Indonesianya masuk ke bubble text, ukuran font menyesuaikan, lalu disimpan jadi gambar.', span: 'md:col-span-5' },
 ]
 
 const points = [

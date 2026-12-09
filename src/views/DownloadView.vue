@@ -13,7 +13,7 @@ const install = [
 
 <template>
   <section class="mx-auto max-w-6xl px-5 pt-12 pb-10 sm:pt-16">
-    <SectionHeading as="h1" eyebrow="Download" title="Download, lalu langsung coba." sub="Installer Windows biasa. Nggak perlu install Python atau Node." />
+    <SectionHeading as="h1" eyebrow="Download" title="Download, lalu langsung coba." sub="Installer Windows biasa. Nggak perlu pasang Python atau Node." />
   </section>
 
   <section class="mx-auto grid max-w-6xl gap-4 px-5 pb-16 md:grid-cols-[1.2fr_1fr]">
