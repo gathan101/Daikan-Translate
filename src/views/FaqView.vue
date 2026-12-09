@@ -10,29 +10,6 @@ const tabs = [{ id: 'semua', label: 'Semua' }, ...faqCategories]
 
 const nav = ref(null)
 const scrollTabs = (dir) => nav.value?.scrollBy({ left: dir * 160, behavior: 'smooth' })
-
-const question = ref('')
-const sending = ref(false)
-const sent = ref(false)
-const askError = ref('')
-async function ask() {
-  sending.value = true
-  askError.value = ''
-  sent.value = false
-  try {
-    const res = await fetch('/api/ask', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: question.value }),
-    })
-    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'Gagal mengirim.')
-    sent.value = true
-    question.value = ''
-  } catch (e) {
-    askError.value = e.message
-  }
-  sending.value = false
-}
 </script>
 
 <template>
@@ -67,14 +44,15 @@ async function ask() {
   <section class="mx-auto max-w-6xl px-5 pb-20">
     <div class="bg-ink p-8 text-paper sm:p-10">
       <h2 class="text-2xl font-black">Masih ada yang mengganjal?</h2>
-      <p class="mt-1 text-sm text-paper/65">Tulis pertanyaanmu, langsung masuk ke Discord-ku.</p>
-      <form class="mt-6 flex flex-col gap-3 sm:flex-row" @submit.prevent="ask">
-        <label for="question" class="sr-only">Pertanyaan</label>
-        <input id="question" v-model="question" required minlength="5" maxlength="1500" placeholder="Tulis pertanyaanmu..." class="field flex-1 !border-paper" @input="sent = false" />
-        <button :disabled="sending" class="btn btn-red !border-red"><i v-if="sending" class="fa-solid fa-spinner fa-spin"></i> Kirim</button>
-      </form>
-      <p v-if="sent" class="mt-3 text-sm" role="status"><i class="fa-solid fa-check text-red"></i> Makasih, pertanyaanmu sudah masuk.</p>
-      <p v-else-if="askError" class="mt-3 text-sm text-red" role="alert">{{ askError }}</p>
+      <p class="mt-1 text-sm text-paper/65">Mau tanya langsung? Klik, nanti kebuka profil Discord-ku.</p>
+      <a
+        href="https://discord.com/users/336445936865640449"
+        target="_blank"
+        rel="noreferrer"
+        class="btn btn-red mt-6 !border-red"
+      >
+        <i class="fa-brands fa-discord"></i> Chat di Discord
+      </a>
     </div>
   </section>
 </template>
