@@ -5,7 +5,7 @@ import SectionHeading from '../components/SectionHeading.vue'
 import PaymentMethod from '../components/PaymentMethod.vue'
 import CheckoutSummary from '../components/CheckoutSummary.vue'
 import { plans, promoCodes, formatRupiah } from '../data/plans.js'
-import { calcTotal, createOrder, simulatePayment } from '../services/payment.js'
+import { calcTotal, createOrder, simulatePayment, midtransEnabled, payWithMidtrans } from '../services/payment.js'
 import { createLicense, formatDate } from '../composables/useLicense.js'
 import { sendLicenseEmail, emailEnabled } from '../services/email.js'
 
@@ -32,6 +32,7 @@ const license = ref(null)
 const paying = ref(false)
 const emailState = ref('idle') // idle | sending | sent | failed | off
 const copied = ref(false)
+const payMsg = ref('')
 const now = ref(Date.now())
 let timer
 
@@ -57,8 +58,9 @@ function validate() {
   return !errors.name && !errors.email
 }
 
-function submit() {
-  if (!validate()) return
+async function submit() {
+  if (!validate() || paying.value) return
+  if (midtransEnabled) return payReal()
   order.value = createOrder({ plan: plan.value, method: form.method, total: totals.value.total })
   step.value = 'pending'
   timer = setInterval(() => (now.value = Date.now()), 1000)
@@ -73,6 +75,25 @@ async function pay() {
   paying.value = true
   await simulatePayment()
   clearInterval(timer)
+  finish()
+}
+
+async function payReal() {
+  paying.value = true
+  payMsg.value = ''
+  try {
+    const result = await payWithMidtrans({ planId: planId.value, promo: promo.value, name: form.name.trim(), email: form.email.trim() })
+    if (result === 'paid') return finish()
+    payMsg.value = result === 'pending'
+      ? 'Pembayaran masih menunggu. Lisensi muncul setelah pembayaran selesai.'
+      : 'Popup pembayaran ditutup. Klik Bayar lagi kalau mau lanjut.'
+  } catch (e) {
+    payMsg.value = e.message
+  }
+  paying.value = false
+}
+
+function finish() {
   license.value = createLicense({ plan: plan.value, name: form.name.trim(), email: form.email.trim() })
   paying.value = false
   step.value = 'done'
@@ -174,14 +195,15 @@ onUnmounted(() => clearInterval(timer))
           <p v-if="promoMsg" class="mt-2 text-xs" :class="promo ? 'text-ink' : 'text-red'">{{ promoMsg }}</p>
         </fieldset>
 
-        <button class="btn btn-red lg:hidden">Bayar {{ formatRupiah(totals.total) }}</button>
+        <p v-if="payMsg" class="text-sm text-red" role="alert">{{ payMsg }}</p>
+        <button :disabled="paying" class="btn btn-red lg:hidden">Bayar {{ formatRupiah(totals.total) }}</button>
       </form>
 
       <CheckoutSummary :plan="plan" :totals="totals">
-        <button class="btn btn-red mt-6 hidden w-full !border-red lg:flex" @click="submit">
-          Bayar {{ formatRupiah(totals.total) }}
+        <button :disabled="paying" class="btn btn-red mt-6 hidden w-full !border-red lg:flex" @click="submit">
+          <i v-if="paying" class="fa-solid fa-spinner fa-spin"></i> Bayar {{ formatRupiah(totals.total) }}
         </button>
-        <p class="mt-4 font-mono text-xs text-paper/50">Mode demo — pembayaran disimulasikan.</p>
+        <p class="mt-4 font-mono text-xs text-paper/50">{{ midtransEnabled ? 'Midtrans Sandbox — pakai data uji, bukan uang asli.' : 'Mode demo — pembayaran disimulasikan.' }}</p>
       </CheckoutSummary>
     </div>
   </section>
