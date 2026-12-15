@@ -1,5 +1,5 @@
-// shortcut: lisensi disimpan & dicek di browser (localStorage), bisa dipalsukan lewat devtools.
-// Ganti ke verifikasi di server kalau pembayaran sudah asli.
+// Mode Midtrans: lisensi diterbitkan & disimpan Worker di D1 (lihat worker/index.js).
+// shortcut: mode simulasi (tanpa client key) masih membuat lisensi di localStorage, tidak tercatat di D1.
 const STORAGE_KEY = 'daikantl_licenses'
 const CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
@@ -15,6 +15,9 @@ function block() {
   const bytes = crypto.getRandomValues(new Uint8Array(4))
   return Array.from(bytes, (b) => CHARS[b % CHARS.length]).join('')
 }
+
+// Dipakai juga oleh Worker saat menerbitkan lisensi ke D1.
+export const generateKey = () => `DAIKAN-${block()}-${block()}-${block()}`
 
 export function addMonths(date, months) {
   const d = new Date(date)
@@ -34,7 +37,7 @@ export function isValidFormat(key) {
 
 export function createLicense({ plan, name, email, now = new Date() }) {
   const license = {
-    key: `DAIKAN-${block()}-${block()}-${block()}`,
+    key: generateKey(),
     planId: plan.id,
     months: plan.months,
     name,

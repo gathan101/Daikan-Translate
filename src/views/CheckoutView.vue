@@ -5,7 +5,7 @@ import SectionHeading from '../components/SectionHeading.vue'
 import PaymentMethod from '../components/PaymentMethod.vue'
 import CheckoutSummary from '../components/CheckoutSummary.vue'
 import { plans, promoCodes, formatRupiah } from '../data/plans.js'
-import { calcTotal, createOrder, simulatePayment, midtransEnabled, payWithMidtrans } from '../services/payment.js'
+import { calcTotal, createOrder, simulatePayment, midtransEnabled, payWithMidtrans, claimLicense } from '../services/payment.js'
 import { createLicense, formatDate } from '../composables/useLicense.js'
 import { sendLicenseEmail, emailEnabled } from '../services/email.js'
 
@@ -82,8 +82,8 @@ async function payReal() {
   paying.value = true
   payMsg.value = ''
   try {
-    const result = await payWithMidtrans({ planId: planId.value, promo: promo.value, name: form.name.trim(), email: form.email.trim() })
-    if (result === 'paid') return finish()
+    const { result, orderId } = await payWithMidtrans({ planId: planId.value, promo: promo.value, name: form.name.trim(), email: form.email.trim() })
+    if (result === 'paid') return finish(await claimLicense(orderId))
     payMsg.value = result === 'pending'
       ? 'Pembayaran masih menunggu. Lisensi muncul setelah pembayaran selesai.'
       : 'Popup pembayaran ditutup. Klik Bayar lagi kalau mau lanjut.'
@@ -93,8 +93,8 @@ async function payReal() {
   paying.value = false
 }
 
-function finish() {
-  license.value = createLicense({ plan: plan.value, name: form.name.trim(), email: form.email.trim() })
+function finish(serverLicense) {
+  license.value = serverLicense || createLicense({ plan: plan.value, name: form.name.trim(), email: form.email.trim() })
   paying.value = false
   step.value = 'done'
   sendEmail()

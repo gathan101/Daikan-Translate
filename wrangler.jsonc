@@ -3,6 +3,13 @@
   "name": "daikan-translate",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-30",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "daikantl",
+      "database_id": "6b76ac64-783c-4e38-b52a-f54f7af3b594"
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

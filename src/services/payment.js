@@ -40,8 +40,20 @@ function loadSnap() {
   return snapLoaded
 }
 
-// Resolve 'paid' | 'pending' | 'closed'. Harga dihitung ulang di Worker (/api/checkout).
-// shortcut: status diambil dari callback Snap di browser, belum diverifikasi server; tambahkan cek /v2/{order_id}/status kalau lisensi dipakai serius.
+// Worker mengecek status ke Midtrans lalu menerbitkan lisensi di D1. Idempoten.
+export async function claimLicense(orderId) {
+  const res = await fetch('/api/license/claim', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ orderId }),
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(data.error || 'Gagal mengambil lisensi.')
+  return data.license
+}
+
+// Resolve { result: 'paid' | 'pending' | 'closed', orderId }. Harga dihitung ulang di Worker (/api/checkout).
+// Callback Snap hanya pemicu; lisensi baru terbit setelah Worker memverifikasi status ke Midtrans.
 export async function payWithMidtrans({ planId, promo, name, email }) {
   const [res] = await Promise.all([
     fetch('/api/checkout', {
@@ -55,10 +67,10 @@ export async function payWithMidtrans({ planId, promo, name, email }) {
   if (!res.ok) throw new Error(data.error || 'Gagal membuat transaksi.')
   return new Promise((resolve, reject) => {
     window.snap.pay(data.token, {
-      onSuccess: () => resolve('paid'),
-      onPending: () => resolve('pending'),
+      onSuccess: () => resolve({ result: 'paid', orderId: data.orderId }),
+      onPending: () => resolve({ result: 'pending', orderId: data.orderId }),
       onError: () => reject(new Error('Pembayaran gagal.')),
-      onClose: () => resolve('closed'),
+      onClose: () => resolve({ result: 'closed', orderId: data.orderId }),
     })
   })
 }
