@@ -5,7 +5,7 @@ Dibuat untuk Tugas Besar Desain Web.
 
 - **Alamat:** https://daikantl.my.id
 - **Repo:** https://github.com/gathan101/Daikan-Translate
-- **Versi aplikasi yang dipromosikan:** v0.3.0 (Windows 10/11)
+- **Versi aplikasi yang dipromosikan:** v0.3.1 (Windows 10/11)
 
 ## Stack
 

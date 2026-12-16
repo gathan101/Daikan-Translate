@@ -1,10 +1,10 @@
 const repo = 'https://github.com/gathan101/PriesstessTL'
 
 export const release = {
-  version: '0.3.0',
+  version: '0.3.1',
   size: '±6,4 MB',
-  installer: `${repo}/releases/download/v0.3.0/DaikanTL_0.3.0_x64-setup.exe`,
-  msi: `${repo}/releases/download/v0.3.0/DaikanTL_0.3.0_x64_en-US.msi`,
+  installer: `${repo}/releases/download/v0.3.1/DaikanTL_0.3.1_x64-setup.exe`,
+  msi: `${repo}/releases/download/v0.3.1/DaikanTL_0.3.1_x64_en-US.msi`,
   all: `${repo}/releases`,
 }
 
