@@ -14,7 +14,7 @@ export const faqs = [
   {
     cat: 'umum',
     q: 'Versi Free bedanya apa sama Pro?',
-    a: 'Free bisa semua alur dasar, tapi mentok di 10 halaman per sesi dan cuma bisa export PNG. Pro buka batch satu chapter, JPEG/WebP, dan prompt custom.',
+    a: 'Free bisa deteksi, terjemah per halaman (Single Page), edit teks, dan export PNG/JPEG/WebP tanpa batas halaman. Pro buka mode Multi-Page (banyak halaman sekaligus) dan export semua halaman ke satu file ZIP.',
   },
   {
     cat: 'privasi',
@@ -24,7 +24,7 @@ export const faqs = [
   {
     cat: 'privasi',
     q: 'API key itu apa? Harus bayar?',
-    a: 'DaikanTL pakai Gemini. Key-nya bisa dibuat gratis di Google AI Studio, dan buat pemakaian wajar biasanya masih cukup di kuota gratis.',
+    a: 'DaikanTL mendukung Gemini (bisa pakai kuota gratis dari Google AI Studio), OpenAI, dan provider Custom yang kompatibel dengan API OpenAI (misalnya OpenRouter, Groq, LM Studio, atau Ollama). Key disimpan di perangkatmu, dan untuk server lokal key-nya opsional.',
   },
   {
     cat: 'lisensi',

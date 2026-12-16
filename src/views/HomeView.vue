@@ -11,7 +11,7 @@ const steps = [
 
 const points = [
   { title: 'Halamanmu nggak diunggah.', body: 'Yang keluar dari laptop cuma potongan bubble text kecil, langsung ke layanan AI. Nggak lewat server kami.' },
-  { title: 'Pakai API key sendiri.', body: 'Key disimpan di perangkatmu. Nggak ada kuota rebutan, nggak ada tagihan dari kami.' },
+  { title: 'Pakai API key sendiri.', body: 'Pilih Gemini, OpenAI, atau provider Custom OpenAI-compatible. Key disimpan di perangkatmu, nggak ada kuota rebutan atau tagihan dari kami.' },
   { title: 'Teks dirapikan otomatis.', body: 'Font menyesuaikan bentuk bubble text: oval, kotak, atau vertikal. Yang kurang pas bisa diedit manual.' },
 ]
 </script>

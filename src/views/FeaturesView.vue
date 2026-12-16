@@ -11,10 +11,10 @@ const privacy = [
 ]
 
 const features = [
-  { icon: 'fa-solid fa-key', tag: 'Bawa key sendiri', title: 'Atur gaya terjemahannya.', body: 'Mau hasilnya lebih santai atau lebih formal? Pilih gaya terjemahan atau tulis prompt sendiri.', note: 'Key cuma disimpan di perangkat.' },
-  { icon: 'fa-regular fa-comment', tag: 'Typesetting', title: 'Pas di setiap bubble text.', body: 'Oval, kotak, atau teks vertikal. Font menyesuaikan ruang yang ada.', note: 'Bisa digeser dan di-resize manual.' },
-  { icon: 'fa-solid fa-layer-group', tag: 'Multi-page', title: 'Satu chapter, sekali jalan.', body: 'Semua halaman masuk antrean. Tinggal ditinggal, balik-balik sudah selesai.', note: 'Batch satu chapter ada di Pro.' },
-  { icon: 'fa-solid fa-file-export', tag: 'Export', title: 'Baca di mana saja.', body: 'Simpan sebagai PNG, JPEG, atau WebP, lalu unggah ke mana pun kamu biasa posting.', note: 'JPEG & WebP ada di Pro.' },
+  { icon: 'fa-solid fa-key', tag: 'Bawa key sendiri', title: 'Pilih provider AI favoritmu.', body: 'Pakai Gemini, OpenAI, atau provider Custom yang OpenAI-compatible (OpenRouter, Groq, LM Studio, Ollama). Atur gaya terjemahan atau tulis prompt sendiri.', note: 'Key tersimpan di perangkat; server lokal tanpa key.' },
+  { icon: 'fa-regular fa-comment', tag: 'Typesetting', title: 'Pas di setiap bubble text.', body: 'Oval, kotak, atau teks vertikal. Font sistem ikut menyesuaikan ruang bubble, dan teks bisa diedit langsung di panel kanan (klik 2x).', note: 'Bisa digeser dan di-resize manual.' },
+  { icon: 'fa-solid fa-layer-group', tag: 'Multi-page', title: 'Satu chapter, sekali jalan.', body: 'Semua halaman masuk antrean; halaman yang belum punya bubble dideteksi otomatis dulu. Tinggal ditinggal, balik-balik sudah selesai.', note: 'Mode Multi-Page untuk lebih dari satu halaman ada di Pro.' },
+  { icon: 'fa-solid fa-file-export', tag: 'Export', title: 'Baca di mana saja.', body: 'Simpan per halaman sebagai PNG, JPEG, atau WebP, atau bungkus semua halaman jadi satu ZIP berisi PNG.', note: 'Export ZIP ada di Pro.' },
 ]
 </script>
 

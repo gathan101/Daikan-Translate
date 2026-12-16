@@ -6,26 +6,29 @@ export const plans = {
 
 export const freeBenefits = [
   'Deteksi bubble text lokal',
-  'Terjemahan AI (bawa key sendiri)',
-  'Maksimal 10 halaman per sesi',
-  'Export PNG',
+  'Terjemahan AI: Gemini, OpenAI, atau Custom',
+  'Mode Single Page',
+  'Edit teks inline & kotak manual',
+  'Export PNG, JPEG, dan WebP',
+  'Update versi stabil',
 ]
 
 export const proBenefits = [
-  'Halaman per sesi tanpa batas',
-  'Batch satu chapter sekaligus',
-  'Export PNG, JPEG, dan WebP',
-  'Gaya terjemahan & prompt custom',
+  'Semua fitur Free',
+  'Mode Multi-Page (banyak halaman sekaligus)',
+  'Export semua halaman ke ZIP (PNG)',
+  'Deteksi otomatis halaman yang belum punya bubble',
   'Update selama masa aktif',
 ]
 
 export const comparison = [
-  { label: 'Halaman per sesi', free: '10 halaman', pro: 'Tanpa batas' },
+  { label: 'Halaman per sesi', free: 'Tanpa batas (Single Page)', pro: 'Tanpa batas (Multi-Page)' },
   { label: 'Deteksi bubble text lokal', free: true, pro: true },
-  { label: 'Terjemahan AI (bawa key sendiri)', free: true, pro: true },
-  { label: 'Batch satu chapter', free: false, pro: true },
-  { label: 'Format export', free: 'PNG', pro: 'PNG, JPEG, WebP' },
-  { label: 'Prompt & gaya custom', free: false, pro: true },
+  { label: 'Provider AI (bawa key sendiri)', free: 'Gemini, OpenAI, Custom', pro: 'Gemini, OpenAI, Custom' },
+  { label: 'Edit teks & kotak manual', free: true, pro: true },
+  { label: 'Format export', free: 'PNG, JPEG, WebP', pro: 'PNG, JPEG, WebP' },
+  { label: 'Mode Multi-Page', free: false, pro: true },
+  { label: 'Export ZIP semua halaman', free: false, pro: true },
   { label: 'Update', free: 'Versi stabil', pro: 'Selama aktif' },
 ]
 
